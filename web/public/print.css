@@ -1,0 +1,216 @@
+/**
+ * Print styles for chat export to PDF.
+ * Use "Print" → "Save as PDF" in the browser.
+ *
+ * Tweak typography: adjust --print-font-size-base, --print-line-height
+ * Tweak margins: adjust --print-margin (0.75in–1in recommended)
+ */
+@page {
+  size: A4;
+  margin: 0.75in;
+}
+
+:root {
+  --print-margin: 0.75in;
+  --print-font-size-base: 11pt;
+  --print-line-height: 1.5;
+  --print-font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --print-code-font: "SF Mono", "Consolas", "Monaco", "Liberation Mono", monospace;
+  --print-header-color: #333;
+  --print-user-bg: #f5f5f5;
+  --print-user-border: #d0d0d0;
+  --print-assistant-border: #e0e0e0;
+  --print-code-bg: #f8f8f8;
+  --print-table-header-bg: #eee;
+  --print-table-zebra: #fafafa;
+}
+
+* {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: var(--print-font);
+  font-size: var(--print-font-size-base);
+  line-height: var(--print-line-height);
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+.print-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8pt;
+  margin-bottom: 12pt;
+  border-bottom: 1pt solid #ccc;
+}
+
+.print-header img {
+  max-height: 36pt;
+  max-width: 140pt;
+  object-fit: contain;
+}
+
+.print-header .company-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12pt;
+  font-weight: 400;
+  color: var(--print-header-color);
+}
+
+.print-message {
+  margin-bottom: 16pt;
+  page-break-inside: avoid;
+}
+
+.print-message.user {
+  border-left: 3pt solid var(--print-user-border);
+  background: var(--print-user-bg);
+  padding: 10pt 12pt;
+  margin-left: 0;
+}
+
+.print-message.assistant {
+  border-left: 3pt solid var(--print-assistant-border);
+  padding: 10pt 12pt;
+  margin-left: 0;
+}
+
+.print-message-label {
+  font-size: 9pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+  margin-bottom: 6pt;
+  color: #555;
+}
+
+.print-message.user .print-message-label {
+  color: #333;
+}
+
+.print-content h1 { font-size: 16pt; margin: 14pt 0 8pt; page-break-after: avoid; }
+.print-content h2 { font-size: 14pt; margin: 12pt 0 6pt; page-break-after: avoid; }
+.print-content h3 { font-size: 12pt; margin: 10pt 0 4pt; page-break-after: avoid; }
+.print-content p { margin: 0 0 8pt; }
+.print-content ul, .print-content ol { margin: 0 0 8pt; padding-left: 20pt; }
+.print-content li { margin-bottom: 2pt; }
+.print-content strong { font-weight: 600; }
+.print-content em { font-style: italic; }
+.print-content a { color: #0066cc; text-decoration: underline; }
+
+.print-content pre {
+  font-family: var(--print-code-font);
+  font-size: 9pt;
+  background: var(--print-code-bg);
+  border: 1pt solid #e0e0e0;
+  border-radius: 4pt;
+  padding: 10pt 12pt;
+  margin: 8pt 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: avoid;
+}
+
+.print-content pre .code-lang {
+  display: block;
+  font-size: 8pt;
+  color: #666;
+  margin-bottom: 4pt;
+}
+
+.print-content code {
+  font-family: var(--print-code-font);
+  font-size: 9pt;
+  background: var(--print-code-bg);
+  padding: 1pt 4pt;
+  border-radius: 2pt;
+}
+
+.print-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.print-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8pt 0;
+  font-size: 10pt;
+  page-break-inside: avoid;
+}
+
+.print-content th,
+.print-content td {
+  border: 1pt solid #ccc;
+  padding: 6pt 8pt;
+  text-align: left;
+}
+
+.print-content th {
+  background: var(--print-table-header-bg);
+  font-weight: 600;
+}
+
+.print-content tbody tr:nth-child(even) {
+  background: var(--print-table-zebra);
+}
+
+.print-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6pt 0;
+  font-size: 9pt;
+  color: #666;
+  border-top: 1pt solid #ddd;
+}
+
+.print-footer .timestamp {
+  flex: 1;
+}
+
+.print-footer .pagination {
+  flex: 1;
+  text-align: right;
+}
+
+@media print {
+  body {
+    padding: 0;
+  }
+  .print-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    z-index: 1;
+  }
+  .print-messages {
+    padding-top: 60pt;
+  }
+  .print-message {
+    page-break-inside: avoid;
+  }
+  .print-content h1, .print-content h2, .print-content h3 {
+    page-break-after: avoid;
+  }
+  .print-content pre, .print-content table {
+    page-break-inside: avoid;
+  }
+}
+
+@media screen {
+  body {
+    padding: 0 1in 2in;
+  }
+}

@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { FileText } from 'lucide-react'
 import { MessageBubble } from './MessageBubble'
+import { exportToPdf } from '../utils/pdfExport'
 import type { Message } from '../types'
 
 interface ChatThreadProps {
@@ -27,11 +29,20 @@ export function ChatThread({ messages }: ChatThreadProps) {
   }
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 space-y-6">
-      {messages.map((m) => (
-        <MessageBubble key={m.id} message={m} />
-      ))}
-      <div ref={bottomRef} />
+    <div className="flex-1 flex flex-col min-h-0 relative">
+      <button
+        onClick={() => exportToPdf(messages)}
+        className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-[var(--sidebar-hover)] hover:bg-[var(--border)] text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+        title="Export chat to PDF"
+      >
+        <FileText className="h-4 w-4" />
+      </button>
+      <div className="flex-1 overflow-y-auto p-6 pt-14 space-y-6">
+        {messages.map((m) => (
+          <MessageBubble key={m.id} message={m} allMessages={messages} />
+        ))}
+        <div ref={bottomRef} />
+      </div>
     </div>
   )
 }

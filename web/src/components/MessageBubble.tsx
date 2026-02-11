@@ -3,11 +3,13 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
-import { Copy, Check, FileDown } from 'lucide-react'
+import { Copy, Check, FileDown, FileText } from 'lucide-react'
+import { exportToPdf } from '../utils/pdfExport'
 import type { Message } from '../types'
 
 interface MessageBubbleProps {
   message: Message
+  allMessages?: Message[]
 }
 
 function CodeBlock({ language, children }: { language?: string; children: string }) {
@@ -37,7 +39,7 @@ function CodeBlock({ language, children }: { language?: string; children: string
   )
 }
 
-export function MessageBubble({ message }: MessageBubbleProps) {
+export function MessageBubble({ message, allMessages = [] }: MessageBubbleProps) {
   const isUser = message.role === 'user'
 
   return (
@@ -58,21 +60,30 @@ export function MessageBubble({ message }: MessageBubbleProps) {
         ) : (
           <div className="relative group">
             {message.content && (
-              <button
-                onClick={() => {
-                  const blob = new Blob([message.content], { type: 'text/markdown' })
-                  const url = URL.createObjectURL(blob)
-                  const a = document.createElement('a')
-                  a.href = url
-                  a.download = `report-${new Date().toISOString().slice(0, 10)}.md`
-                  a.click()
-                  URL.revokeObjectURL(url)
-                }}
-                className="absolute -top-1 right-0 p-1.5 rounded opacity-0 group-hover:opacity-100 hover:bg-[var(--border)] transition-opacity"
-                title="Download as Markdown"
-              >
-                <FileDown className="h-4 w-4" />
-              </button>
+              <div className="absolute -top-1 right-0 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button
+                  onClick={() => exportToPdf(allMessages.length > 0 ? allMessages : [message])}
+                  className="p-1.5 rounded hover:bg-[var(--border)]"
+                  title="Download chat as PDF"
+                >
+                  <FileText className="h-4 w-4" />
+                </button>
+                <button
+                  onClick={() => {
+                    const blob = new Blob([message.content], { type: 'text/markdown' })
+                    const url = URL.createObjectURL(blob)
+                    const a = document.createElement('a')
+                    a.href = url
+                    a.download = `report-${new Date().toISOString().slice(0, 10)}.md`
+                    a.click()
+                    URL.revokeObjectURL(url)
+                  }}
+                  className="p-1.5 rounded hover:bg-[var(--border)]"
+                  title="Download as Markdown"
+                >
+                  <FileDown className="h-4 w-4" />
+                </button>
+              </div>
             )}
           <div className="prose prose-sm max-w-none text-[var(--foreground)] [&_pre]:bg-[#1e1e1e] [&_pre]:text-[#d4d4d4]">
             <ReactMarkdown
