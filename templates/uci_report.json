@@ -1,0 +1,63 @@
+{
+  "name": "UCI Report Template",
+  "version": "1.0",
+  "description": "Structured report template for UCI-LLM. Output is Markdown suitable for PDF conversion.",
+  "sections": [
+    {
+      "id": "title",
+      "level": 1,
+      "title": "Report Title",
+      "description": "Concise, descriptive title",
+      "required": true
+    },
+    {
+      "id": "executive_summary",
+      "level": 1,
+      "title": "Executive Summary",
+      "description": "2-4 paragraph overview of key findings and recommendations",
+      "required": true
+    },
+    {
+      "id": "data_overview",
+      "level": 1,
+      "title": "Data Overview",
+      "description": "Summary of dataset(s): schema, size, key columns, date range",
+      "required": true
+    },
+    {
+      "id": "key_findings",
+      "level": 1,
+      "title": "Key Findings",
+      "description": "3-7 bullet points or subsections with main insights",
+      "required": true
+    },
+    {
+      "id": "analysis",
+      "level": 1,
+      "title": "Analysis",
+      "description": "Detailed analysis with tables, trends, patterns",
+      "required": false
+    },
+    {
+      "id": "recommendations",
+      "level": 1,
+      "title": "Recommendations",
+      "description": "Actionable next steps",
+      "required": true
+    },
+    {
+      "id": "appendix",
+      "level": 1,
+      "title": "Appendix",
+      "description": "Supporting data, methodology notes",
+      "required": false
+    }
+  ],
+  "markdown_format": {
+    "titles": "# for H1, ## for H2",
+    "lists": "- for bullets",
+    "tables": "| col1 | col2 |",
+    "emphasis": "**bold** for key terms",
+    "page_break": "--- for PDF section breaks"
+  }
+}

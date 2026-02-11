@@ -1,0 +1,6 @@
+- dataset:
+    id: TIGER-Lab/MMLU-Pro
+  value: 78.3
+  source:
+    url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+    name: Model Card
