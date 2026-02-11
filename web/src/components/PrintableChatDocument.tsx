@@ -5,7 +5,7 @@
  * Structure:
  * - Header: logo (left) + "Unconventional Concepts, Inc." (right/centered)
  * - Thin divider under header
- * - Message blocks (user + assistant) in order
+ * - Assistant (rewritten) output only
  * - Footer: timestamp (left), "Page X of Y" (right) — page numbers via browser print
  *
  * Typography/margins: see src/styles/print.css (--print-font-size-base, --print-margin)
@@ -39,18 +39,13 @@ function markdownToHtml(md: string): string {
 }
 
 export function getPrintableHtml(messages: Message[]): string {
-  const timestamp = new Date().toLocaleString()
   const logoUrl = new URL('/logo.png', window.location.origin).href
 
   const messagesHtml = messages
-    .filter((m) => m.role === 'user' || m.role === 'assistant')
+    .filter((m) => m.role === 'assistant')
     .map((m) => {
-      const label = m.role === 'user' ? 'User' : 'Assistant'
-      const content =
-        m.role === 'assistant'
-          ? `<div class="print-content">${markdownToHtml(m.content)}</div>`
-          : `<div class="print-content"><p>${escapeHtml(m.content).replace(/\n/g, '<br>')}</p></div>`
-      return `<div class="print-message ${m.role}"><div class="print-message-label">${label}</div>${content}</div>`
+      const content = `<div class="print-content">${markdownToHtml(m.content)}</div>`
+      return `<div class="print-message assistant">${content}</div>`
     })
     .join('')
 
@@ -59,21 +54,17 @@ export function getPrintableHtml(messages: Message[]): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chat Export</title>
+  <title>Unconventional Concepts, Inc.</title>
   <link rel="stylesheet" href="${new URL('/print.css', window.location.origin).href}">
 </head>
 <body>
   <header class="print-header">
-    <img src="${logoUrl}" alt="Logo" />
+    <img src="${logoUrl}" alt="" />
     <span class="company-name">Unconventional Concepts, Inc.</span>
   </header>
   <main class="print-messages">
     ${messagesHtml}
   </main>
-  <footer class="print-footer">
-    <span class="timestamp">${escapeHtml(timestamp)}</span>
-    <span class="pagination"></span>
-  </footer>
 </body>
 </html>`
 }
